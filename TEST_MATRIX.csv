@@ -1,0 +1,13 @@
+ID,Check,Expected,Observed,Status,Evidence
+T01,320px,No horizontal page overflow,Not browser-tested; CSS includes 320px minimum viewport and responsive container rules.,NOT RUN,
+T02,390px,Stacked layout matches mobile reference,Mobile breakpoint at 640px stacks hero and feature cards; visual comparison not browser-tested.,SOURCE REVIEW ONLY,
+T03,768px,Fluid tablet layout,Tablet breakpoint rules inspected; visual comparison not browser-tested.,SOURCE REVIEW ONLY,
+T04,1440px,Desktop hierarchy matches desktop reference,"1200px centered container, two-column hero and three-column feature grid implemented; visual comparison not browser-tested.",SOURCE REVIEW ONLY,
+T05,Navigation,All anchors work; mobile menu keyboard accessible,Anchor targets and button aria attributes implemented; interaction not browser-tested.,SOURCE REVIEW ONLY,
+T06,Semantic structure,Header main sections footer and one h1,Semantic landmarks and one h1 present in source.,PASS - SOURCE REVIEW,
+T07,Components,Four functional components; reusable feature rendering,"Header, Hero, Features and Footer components implemented; features rendered from content data.",PASS - SOURCE REVIEW,
+T08,CSS,Tailwind and modular styles; no inline styles,Tailwind directives and responsive modular CSS present; no inline style attributes in App.jsx.,PASS - SOURCE REVIEW,
+T09,Images,Logo and artwork load with alt text,Supplied SVG assets are present; decorative logo has empty alt and workspace artwork has descriptive alt. Browser loading not tested.,PASS - FILE REVIEW,
+T10,Console,No errors during navigation,Requires browser runtime; not tested.,NOT RUN,
+T11,Build,Production build exits successfully,npm install timed out in this environment; production build could not be run.,BLOCKED - DEPENDENCIES,
+T12,Deployment,Live preview loads; private repository accessible to reviewer,No GitHub repository or hosting deployment has been created; requires account authorization and reviewer access details.,PENDING - USER ACTION,
