@@ -2,21 +2,6 @@
 import React, { useState } from 'react';
 import content from './content.json';
 
-function scrollToSection(event, sectionId, closeMenu) {
-  event.preventDefault();
-
-  const section = document.getElementById(sectionId);
-
-  if (section) {
-    section.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  }
-
-  if (closeMenu) closeMenu();
-}
-
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -29,10 +14,14 @@ function Header() {
         <a
           className="brand"
           href="#home"
-          onClick={(e) => scrollToSection(e, 'home', closeMenu)}
+          onClick={closeMenu}
           aria-label={`${content.brand} home`}
         >
-          <img src="/assets/logo.svg" alt="" className="brand-logo" />
+          <img
+            src="/assets/logo.svg"
+            alt=""
+            className="brand-logo"
+          />
           <span>{content.brand}</span>
         </a>
 
@@ -42,7 +31,7 @@ function Header() {
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen(open => !open)}
         >
           <span />
           <span />
@@ -54,26 +43,9 @@ function Header() {
           id="primary-navigation"
           aria-label="Main navigation"
         >
-          <a
-            href="#home"
-            onClick={(e) => scrollToSection(e, 'home', closeMenu)}
-          >
-            Home
-          </a>
-
-          <a
-            href="#features"
-            onClick={(e) => scrollToSection(e, 'features', closeMenu)}
-          >
-            Features
-          </a>
-
-          <a
-            href="#about"
-            onClick={(e) => scrollToSection(e, 'about', closeMenu)}
-          >
-            About
-          </a>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#features" onClick={closeMenu}>Features</a>
+          <a href="#about" onClick={closeMenu}>About</a>
         </nav>
 
       </div>
@@ -88,7 +60,9 @@ function Hero() {
       <div className="hero-copy">
         <p className="eyebrow">{content.eyebrow}</p>
 
-        <h1 id="hero-heading">{content.headline}</h1>
+        <h1 id="hero-heading">
+          {content.headline}
+        </h1>
 
         <p className="hero-description">
           {content.description}
@@ -98,7 +72,6 @@ function Hero() {
           <a
             className="button button-primary"
             href="#features"
-            onClick={(e) => scrollToSection(e, 'features')}
           >
             {content.cta}
           </a>
@@ -106,7 +79,6 @@ function Hero() {
           <a
             className="text-link"
             href="#about"
-            onClick={(e) => scrollToSection(e, 'about')}
           >
             {content.secondary}
           </a>
@@ -133,13 +105,22 @@ function Features() {
       id="features"
       aria-labelledby="features-heading"
     >
-      <h2 id="features-heading">{content.featureHeading}</h2>
+      <h2 id="features-heading">
+        {content.featureHeading}
+      </h2>
 
       <div className="feature-grid">
         {content.features.map((feature) => (
-          <article className="feature-card" key={feature.number}>
-            <p className="feature-number">{feature.number}</p>
+          <article
+            className="feature-card"
+            key={feature.number}
+          >
+            <p className="feature-number">
+              {feature.number}
+            </p>
+
             <h3>{feature.title}</h3>
+
             <p className="feature-description">
               {feature.description}
             </p>
